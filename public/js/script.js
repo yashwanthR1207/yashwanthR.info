@@ -1,3 +1,7 @@
+if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+}
+
 // ============================================
 // CUSTOM CURSOR (desktop only)
 // ============================================
@@ -108,26 +112,32 @@ if (heroGreeting && heroName) {
     
     // Main sequence
     const runHeroAnimation = async () => {
-        // Step 1: Type greeting (400ms after page load)
-        await new Promise(r => setTimeout(r, 400));
-        await typeWriter(heroGreeting, '> System initialized... Hello, I\'m', 35);
+        // Reveal ID card promptly with drop animation as greeting begins
+        const heroImg = document.getElementById('hero-image');
+        if (heroImg) {
+            heroImg.style.transition = 'opacity 0.55s ease';
+            heroImg.style.opacity = '1';
+            heroImg.classList.add('is-ready');
+        }
 
-        // Step 2: Reveal name with perfect typing animation
-        await new Promise(r => setTimeout(r, 100));
+        // Step 1: Type greeting
+        await new Promise(r => setTimeout(r, 250));
+        await typeWriter(heroGreeting, '> System initialized... Hello, I\'m', 28);
+
+        // Step 2: Reveal name with fixed 2-line box height (no vertical shift)
+        await new Promise(r => setTimeout(r, 80));
         const nameEl = heroName;
-        nameEl.style.transition = 'opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1)';
+        nameEl.style.transition = 'opacity 0.5s ease';
         nameEl.style.opacity = '1';
-        nameEl.style.transform = 'translateY(0)';
 
-        // Type out the name perfectly to match the aesthetic
         await new Promise(resolve => {
             let text1 = 'YASHWANTH';
             let text2 = 'R.';
             let i = 0;
-            nameEl.innerHTML = '';
+            nameEl.innerHTML = '<br><span class="accent">&nbsp;</span>';
             const interval = setInterval(() => {
                 if (i < text1.length) {
-                    nameEl.innerHTML = text1.substring(0, i + 1) + '<br><span class="accent"></span>';
+                    nameEl.innerHTML = text1.substring(0, i + 1) + '<br><span class="accent">&nbsp;</span>';
                 } else if (i < text1.length + text2.length) {
                     nameEl.innerHTML = text1 + '<br><span class="accent">' + text2.substring(0, i - text1.length + 1) + '</span>';
                 } else {
@@ -135,17 +145,17 @@ if (heroGreeting && heroName) {
                     resolve();
                 }
                 i++;
-            }, 70); // perfect typing speed
+            }, 55);
         });
 
         // Step 3: Divider scale in
-        await new Promise(r => setTimeout(r, 100));
-        heroDivider.style.transition = 'opacity 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1)';
+        await new Promise(r => setTimeout(r, 80));
+        heroDivider.style.transition = 'opacity 0.45s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1)';
         heroDivider.style.opacity = '1';
         heroDivider.style.transform = 'scaleX(1)';
 
         // Step 4: Role tags — stagger each tag
-        await new Promise(r => setTimeout(r, 100));
+        await new Promise(r => setTimeout(r, 80));
         heroRoles.style.transition = 'opacity 0.1s';
         heroRoles.style.opacity = '1';
         heroRoles.style.transform = 'translateY(0)';
@@ -156,27 +166,27 @@ if (heroGreeting && heroName) {
             tag.style.opacity = '0';
             tag.style.transform = 'translateY(10px)';
             setTimeout(() => {
-                tag.style.transition = 'opacity 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), background 0.3s, color 0.3s';
+                tag.style.transition = 'opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), background 0.3s, color 0.3s';
                 tag.style.opacity = '1';
                 tag.style.transform = 'translateY(0)';
-            }, i * 100); // Perfect stagger timing
+            }, i * 80);
         });
 
         // Step 5: Description
-        await new Promise(r => setTimeout(r, 200 + tags.length * 100));
-        heroDesc.style.transition = 'opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1)';
+        await new Promise(r => setTimeout(r, 150 + tags.length * 80));
+        heroDesc.style.transition = 'opacity 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1)';
         heroDesc.style.opacity = '1';
         heroDesc.style.transform = 'translateY(0)';
 
         // Step 6: Action buttons
-        await new Promise(r => setTimeout(r, 200));
-        heroActions.style.transition = 'opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1)';
+        await new Promise(r => setTimeout(r, 140));
+        heroActions.style.transition = 'opacity 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1)';
         heroActions.style.opacity = '1';
         heroActions.style.transform = 'translateY(0)';
 
         // Step 7: Stats with counters
-        await new Promise(r => setTimeout(r, 200));
-        heroStats.style.transition = 'opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1)';
+        await new Promise(r => setTimeout(r, 140));
+        heroStats.style.transition = 'opacity 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1)';
         heroStats.style.opacity = '1';
         heroStats.style.transform = 'translateY(0)';
         
@@ -184,30 +194,23 @@ if (heroGreeting && heroName) {
         const statProjects = document.getElementById('stat-projects');
         const statCerts = document.getElementById('stat-certs');
         const statTech = document.getElementById('stat-tech');
-        if (statProjects) animateCounter(statProjects, 10, 1500);
-        if (statCerts) setTimeout(() => animateCounter(statCerts, 8, 1200), 200);
-        if (statTech) setTimeout(() => animateCounter(statTech, 15, 1400), 400);
+        if (statProjects) animateCounter(statProjects, 10, 1200);
+        if (statCerts) setTimeout(() => animateCounter(statCerts, 8, 1000), 150);
+        if (statTech) setTimeout(() => animateCounter(statTech, 15, 1100), 300);
 
         // Step 8: Status bar & decorative elements
-        await new Promise(r => setTimeout(r, 300));
+        await new Promise(r => setTimeout(r, 200));
         if (heroStatus) {
-            heroStatus.style.transition = 'opacity 0.8s ease';
+            heroStatus.style.transition = 'opacity 0.6s ease';
             heroStatus.style.opacity = '1';
         }
         if (heroCoords) {
-            heroCoords.style.transition = 'opacity 1.5s ease';
+            heroCoords.style.transition = 'opacity 1s ease';
             heroCoords.style.opacity = '1';
         }
         if (scrollIndicator) {
-            scrollIndicator.style.transition = 'opacity 1s ease';
+            scrollIndicator.style.transition = 'opacity 0.8s ease';
             scrollIndicator.style.opacity = '0.5';
-        }
-        
-        // Step 9: Hero image / ID card
-        const heroImg = document.getElementById('hero-image');
-        if (heroImg) {
-            heroImg.style.transition = 'opacity 1s ease';
-            heroImg.style.opacity = '1';
         }
     };
 
@@ -274,37 +277,52 @@ if (sysInit && sysHello && sysName) {
 
 document.addEventListener('DOMContentLoaded', () => {
     
-    // 1. Intersection Observer for fading in sections
-    const sections = document.querySelectorAll('.page-section');
-    
+    // 1. Keep initial open/reload locked cleanly at top hero ratio
+    if (!window.location.hash) {
+        window.scrollTo(0, 0);
+    }
+
+    // 2. Intersection Observer for minimal fade transition per section
+    const navSections = document.querySelectorAll('.page-section');
+    const revealTargets = document.querySelectorAll('.page-section, .about-section');
+
+    const revealVisibleSections = () => {
+        const triggerY = window.innerHeight - 20;
+        revealTargets.forEach(sec => {
+            if (!sec.classList.contains('is-visible') && sec.getBoundingClientRect().top <= triggerY) {
+                sec.classList.add('is-visible');
+            }
+        });
+    };
+
     const sectionObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('is-visible');
-                // Optional: stop observing once it's visible if we only want it to animate once
-                // observer.unobserve(entry.target);
+                observer.unobserve(entry.target);
             }
         });
     }, {
         root: null,
-        threshold: 0.15, // Trigger when 15% of the section is visible
-        rootMargin: "-50px 0px"
+        threshold: 0.04,
+        rootMargin: "0px 0px -30px 0px"
     });
 
-    sections.forEach(section => {
+    revealTargets.forEach(section => {
         sectionObserver.observe(section);
     });
+    revealVisibleSections();
 
-    // 2. Scroll Spy for Navigation Links
+    // 3. Scroll Spy + Scroll-to-Top (passive for instant scroll response)
     const navLinks = document.querySelectorAll('.nav-links a');
-    
-    window.addEventListener('scroll', () => {
+    const scrollTopBtn = document.getElementById('scroll-top-btn');
+
+    const onScroll = () => {
+        revealVisibleSections();
+
         let current = '';
-        
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (pageYOffset >= (sectionTop - 200)) {
+        navSections.forEach(section => {
+            if (window.pageYOffset >= (section.offsetTop - 200)) {
                 current = section.getAttribute('id');
             }
         });
@@ -315,24 +333,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 link.classList.add('active');
             }
         });
-    });
 
-    // 3. Scroll to Top Button
-    const scrollTopBtn = document.getElementById('scroll-top-btn');
-    if (scrollTopBtn) {
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 500) {
-                scrollTopBtn.classList.add('show');
-            } else {
-                scrollTopBtn.classList.remove('show');
-            }
-        });
-        
-        // Ensure cursor interacts properly with the new button
-        if (cursor) {
-            scrollTopBtn.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-            scrollTopBtn.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        if (scrollTopBtn) {
+            scrollTopBtn.classList.toggle('show', window.pageYOffset > 350);
         }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if (scrollTopBtn && cursor) {
+        scrollTopBtn.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+        scrollTopBtn.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
     }
 
     // 4. Hamburger Mobile Menu Toggle
@@ -354,6 +366,33 @@ document.addEventListener('DOMContentLoaded', () => {
                 navLinksContainer.classList.remove('mobile-open');
                 document.body.style.overflow = '';
             }
+        });
+    }
+
+    // 5. ID Card PCB corner LED touch/pointer illumination
+    const idCard = document.querySelector('.id-card.black-edition');
+    if (idCard) {
+        let ledTouchTimer = null;
+        const lightLed = () => {
+            clearTimeout(ledTouchTimer);
+            idCard.classList.add('is-touched');
+        };
+        const dimLed = (delay = 0) => {
+            clearTimeout(ledTouchTimer);
+            if (delay > 0) {
+                ledTouchTimer = setTimeout(() => idCard.classList.remove('is-touched'), delay);
+            } else {
+                idCard.classList.remove('is-touched');
+            }
+        };
+
+        idCard.addEventListener('pointerdown', lightLed);
+        idCard.addEventListener('pointerup', (e) => {
+            dimLed(e.pointerType === 'touch' ? 900 : 150);
+        });
+        idCard.addEventListener('pointercancel', () => dimLed(0));
+        idCard.addEventListener('pointerleave', (e) => {
+            if (e.pointerType !== 'touch') dimLed(0);
         });
     }
 });

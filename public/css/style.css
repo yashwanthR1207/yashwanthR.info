@@ -20,7 +20,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px; /* offset for fixed sticky nav header */
+  scroll-padding-top: 84px; /* offset for fixed sticky nav header */
 }
 
 body {
@@ -94,7 +94,7 @@ a:hover {
 
 /* Navigation */
 nav {
-  padding: 2rem 5%;
+  padding: 1.25rem 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -138,7 +138,7 @@ nav {
 /* Main Container */
 main {
   flex: 1;
-  padding: 2rem 5%;
+  padding: 1.25rem 5% 2rem;
   max-width: 100%;
   margin: 0;
   width: 100%;
@@ -249,16 +249,33 @@ main {
   margin-top: 2rem;
 }
 
-/* Skills Cards Custom Styling */
-.skill-card {
+/* Skills Cards Custom Styling (Compact in #skills-section) */
+#skills-section .skills-grid {
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.skill-card,
+#skills-section .skill-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 0.65rem;
+  padding: 1rem 0.9rem;
   text-align: center;
-  font-size: 1.2rem;
+  font-size: 0.92rem;
   font-weight: bold;
+}
+
+#skills-section .skill-card i {
+  font-size: 1.9rem;
+}
+
+#skills-section .skill-card svg {
+  width: 1.9rem;
+  height: 1.9rem;
 }
 
 .skill-icon, .animated-logo {
@@ -329,6 +346,71 @@ main {
   padding: 0.2rem 0.5rem;
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
+}
+
+/* Compact Projects Section */
+#projects.page-section {
+  min-height: auto;
+  padding: 4.5rem 0;
+}
+
+#projects .section-title {
+  margin-bottom: 1rem;
+}
+
+#projects > p {
+  margin-bottom: 1.25rem !important;
+  font-size: 0.92rem;
+}
+
+#projects .projects-grid {
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.25rem;
+}
+
+#projects .bp-card.animated-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem;
+}
+
+#projects .project-header {
+  margin-bottom: 0.7rem !important;
+}
+
+#projects .project-header-icon {
+  width: 24px;
+  height: 24px;
+}
+
+#projects .github-link svg {
+  width: 22px;
+  height: 22px;
+}
+
+#projects .animated-card h3 {
+  font-size: 0.96rem;
+  letter-spacing: 1px;
+  line-height: 1.3;
+  margin-bottom: 0.45rem;
+}
+
+#projects .animated-card p {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin-bottom: 0.85rem;
+}
+
+#projects .project-tags {
+  margin-top: auto;
+  gap: 0.4rem;
+}
+
+#projects .project-tags span {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
 }
 
 /* Forms */
@@ -477,14 +559,20 @@ footer {
     min-height: auto !important;
   }
 
-  .projects-grid {
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.5rem;
+  .projects-grid,
+  #projects .projects-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.95rem;
   }
 
   .skills-grid {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 1.2rem;
+  }
+
+  #skills-section .skills-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.9rem;
   }
 }
 
@@ -507,14 +595,30 @@ footer {
     padding: 1.2rem;
   }
 
-  .projects-grid {
+  .projects-grid,
+  #projects .projects-grid {
     grid-template-columns: 1fr;
-    gap: 1.2rem;
+    gap: 0.9rem;
+  }
+
+  #projects .bp-card.animated-card {
+    padding: 1rem;
   }
 
   .skills-grid {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 0.85rem !important;
+  }
+
+  #skills-section .skills-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.75rem !important;
+  }
+
+  #skills-section .skill-card {
+    padding: 0.85rem 0.7rem;
+    gap: 0.5rem;
+    font-size: 0.85rem;
   }
 
   .contact-layout {
@@ -558,12 +662,22 @@ footer {
   }
 
   .skill-card {
-    padding: 1rem;
-    gap: 1rem;
+    padding: 0.85rem 0.7rem;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  #skills-section .skill-card i {
+    font-size: 1.65rem;
+  }
+
+  #skills-section .skill-card svg {
+    width: 1.65rem;
+    height: 1.65rem;
   }
 
   .animated-logo, .skill-icon {
-    font-size: 2rem !important;
+    font-size: 1.8rem;
   }
 
   .btn {
@@ -698,15 +812,18 @@ textarea,
   transform: scale(1.05);
 }
 
-/* Realistic ID Card Styles */
+/* Realistic ID Card Styles (Wider PCB Frame) */
 .id-card-wrapper {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 50px;
+  padding-top: 38px;
   perspective: 1000px;
-  animation: realisticStringDrop 1.6s forwards;
+}
+
+.hero-image.is-ready .id-card-wrapper {
+  animation: realisticStringDrop 1.25s forwards;
 }
 
 .lanyard-strap {
@@ -715,7 +832,7 @@ textarea,
   left: 50%;
   transform: translateX(-50%);
   width: 24px;
-  height: 2035px;
+  height: 2024px;
   background: repeating-linear-gradient(90deg, #151515, #151515 3px, #222 3px, #222 6px);
   box-shadow: inset 0 0 10px rgba(0,0,0,0.9), 0 5px 15px rgba(0,0,0,0.5);
   z-index: 0;
@@ -723,7 +840,7 @@ textarea,
 
 .lanyard-clip {
   position: absolute;
-  top: -15px;
+  top: -24px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
@@ -731,16 +848,16 @@ textarea,
 
 .id-card.black-edition {
   position: relative;
-  width: 320px;
+  width: clamp(210px, min(22vw, 31.5svh), 320px);
   height: auto;
-  min-height: 480px;
+  min-height: 0;
   background: linear-gradient(135deg, #222 0%, #0a0a0a 100%);
   border-radius: 16px;
-  box-shadow: 
+  box-shadow:
     0 25px 50px rgba(0,0,0,0.5),
     inset 0 1px 1px rgba(255,255,255,0.1),
     inset 0 -1px 2px rgba(0,0,0,0.8);
-  border: 1px solid rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.06);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -748,7 +865,7 @@ textarea,
   z-index: 2;
   transition: transform 0.1s ease-out; /* Smooth tracking for mousemove */
   transform-style: preserve-3d;
-  padding-bottom: 25px;
+  padding-bottom: 14px;
 }
 
 .id-hole {
@@ -756,18 +873,65 @@ textarea,
   height: 16px;
   background: var(--bg-color); /* matches background to look like a hole */
   border-radius: 50%;
-  margin-top: 15px;
+  margin-top: 14px;
   box-shadow: inset 0 2px 5px rgba(0,0,0,0.8), 0 1px 1px rgba(255,255,255,0.1);
 }
 
-.id-photo-container {
-  width: 85%;
-  height: auto;
-  margin-top: 15px;
+/* Minimal Monochrome PCB Frame enclosing Photo & Name */
+.id-pcb-frame {
+  position: relative;
+  width: 90%;
+  margin-top: 16px;
+  padding: 16px 14px 18px;
   border-radius: 10px;
+  border: 1.2px solid rgba(234,234,234,0.24);
+  background: #101010;
+  box-shadow: inset 0 0 18px rgba(0,0,0,0.55);
+}
+
+.pcb-trace {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+.pcb-trace-tl { top: 0; left: 0; width: 96px; height: 52px; }
+.pcb-trace-tr { top: 0; right: 0; width: 64px; height: 20px; }
+.pcb-trace-br { bottom: 0; right: 0; width: 96px; height: 52px; }
+
+.pcb-led {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5a1b1b 0%, #2d0c0c 70%, #1a0707 100%);
+  border: 1px solid rgba(234, 234, 234, 0.34);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  z-index: 4;
+  transition: background 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.id-card.black-edition:hover .pcb-led,
+.id-card.black-edition:active .pcb-led,
+.id-card.black-edition.is-touched .pcb-led {
+  background: radial-gradient(circle at 35% 35%, #ff9b9b 0%, #ff2a2a 48%, #c90000 100%);
+  border-color: rgba(255, 160, 160, 0.9);
+  box-shadow:
+    0 0 4px #ff3333,
+    0 0 10px rgba(255, 42, 42, 0.85),
+    0 0 18px rgba(255, 42, 42, 0.45);
+}
+
+.id-photo-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: 6px;
   overflow: hidden;
-  border: 2px solid #333;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+  border: 1.2px solid rgba(234,234,234,0.32);
+  background: radial-gradient(circle at 50% 42%, rgba(255,255,255,0.06), rgba(0,0,0,0.36) 78%);
 }
 
 .id-photo {
@@ -784,49 +948,33 @@ textarea,
   filter: grayscale(0%);
 }
 
+.id-info-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: 10px;
+}
+
 .id-info {
-  margin-top: 20px;
-  width: 85%;
-  text-align: left;
+  margin-top: 0;
+  width: 100%;
+  text-align: center;
 }
 
 .id-name {
   color: #fff;
-  font-size: 1.5rem;
-  margin: 0 0 5px 0;
-  letter-spacing: -0.5px;
-  font-weight: bold;
-}
-
-.id-title {
-  color: #888;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin: 0 0 15px 0;
-  font-weight: 600;
-}
-
-.id-id {
-  color: #555;
-  font-size: 0.75rem;
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  line-height: 1.15;
   margin: 0;
-  font-family: monospace;
-}
-
-.id-barcode {
-  position: absolute;
-  bottom: 25px;
-  right: 20px;
-  width: 70px;
-  height: 25px;
-  background: repeating-linear-gradient(90deg, #fff, #fff 2px, transparent 2px, transparent 4px, #fff 4px, #fff 5px, transparent 5px, transparent 8px);
-  opacity: 0.8;
+  letter-spacing: 2px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 /* Parallax enhancements */
 .id-card.black-edition:hover {
-  box-shadow: 
+  border-color: rgba(255,255,255,0.32);
+  box-shadow:
     0 40px 60px rgba(0,0,0,0.6),
     inset 0 1px 1px rgba(255,255,255,0.2);
 }
@@ -912,21 +1060,36 @@ textarea,
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px; /* Offset for fixed nav */
+  scroll-padding-top: 84px; /* Offset for fixed nav */
 }
 
 .page-section {
   min-height: 80vh;
   padding: 6rem 0;
   border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
 
-.page-section.is-visible {
+.page-section,
+.about-section {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.page-section.is-visible,
+.about-section.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-section,
+  .about-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .section-title {
@@ -988,9 +1151,52 @@ html {
   border-radius: 4px;
 }
 
-/* Contact Info Card Hover Effect (Smokey White Glassmorphism) */
+/* Contact Info Grid & Hover Effect (Smokey White Glassmorphism) */
+#contact.page-section {
+  min-height: auto;
+  padding: 5rem 0;
+  border-bottom: none;
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
 .info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
   transition: all 0.4s ease;
+}
+
+.info-card strong {
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.info-card img {
+  width: 2.35rem;
+  height: 2.35rem;
+  flex-shrink: 0;
+}
+
+.info-card i {
+  font-size: 2.35rem;
+  line-height: 1;
+}
+
+.info-card .devicon-github-original.colored {
+  color: var(--text-primary);
+}
+
+.info-card a {
+  word-break: break-word;
 }
 
 .info-card:hover, .info-card:active {
