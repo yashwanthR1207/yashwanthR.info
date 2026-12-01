@@ -828,13 +828,15 @@ textarea,
 
 .lanyard-strap {
   position: absolute;
-  top: -2000px;
+  top: -260px;
   left: 50%;
   transform: translateX(-50%);
+  transform-origin: 50% 0%;
   width: 24px;
-  height: 2024px;
+  height: 284px;
   background: repeating-linear-gradient(90deg, #151515, #151515 3px, #222 3px, #222 6px);
   box-shadow: inset 0 0 10px rgba(0,0,0,0.9), 0 5px 15px rgba(0,0,0,0.5);
+  will-change: transform;
   z-index: 0;
 }
 
@@ -861,11 +863,25 @@ textarea,
   display: flex;
   flex-direction: column;
   align-items: center;
-  transform-origin: top center;
+  transform-origin: 50% -14px;
   z-index: 2;
-  transition: transform 0.1s ease-out; /* Smooth tracking for mousemove */
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
   transform-style: preserve-3d;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
   padding-bottom: 14px;
+}
+
+.id-card.black-edition.is-dragging {
+  cursor: grabbing;
+}
+
+.id-card.black-edition .id-photo {
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .id-hole {

@@ -27,7 +27,7 @@ if (!isTouchDevice) {
         });
     });
 
-    const interactives = document.querySelectorAll('a, button, input, textarea');
+    const interactives = document.querySelectorAll('a, button, input, textarea, .id-card.black-edition');
     interactives.forEach(el => {
         el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
         el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
@@ -369,9 +369,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 5. ID Card PCB corner LED touch/pointer illumination
+    // 5. ID Card PCB corner LED + Cursor-driven spring tilt & drag motion
     const idCard = document.querySelector('.id-card.black-edition');
     if (idCard) {
+        const lanyardStrap = document.querySelector('.lanyard-strap');
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const STRAP_LEN = 284;
+        const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+
         let ledTouchTimer = null;
         const lightLed = () => {
             clearTimeout(ledTouchTimer);
@@ -386,13 +391,152 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
-        idCard.addEventListener('pointerdown', lightLed);
-        idCard.addEventListener('pointerup', (e) => {
-            dimLed(e.pointerType === 'touch' ? 900 : 150);
+        const cardAnchor = idCard.parentElement || idCard;
+        const axes = ['tx', 'ty', 'rx', 'ry', 'rz'];
+        const current = { tx: 0, ty: 0, rx: 0, ry: 0, rz: 0 };
+        const velocity = { tx: 0, ty: 0, rx: 0, ry: 0, rz: 0 };
+        const target = { tx: 0, ty: 0, rx: 0, ry: 0, rz: 0 };
+        let rafId = null;
+        let isDragging = false;
+        let isHovering = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let dragOriginTx = 0;
+        let dragOriginTy = 0;
+
+        const applyCardTransform = () => {
+            idCard.style.transform =
+                `translate3d(${current.tx.toFixed(2)}px, ${current.ty.toFixed(2)}px, 0) ` +
+                `rotateX(${current.rx.toFixed(2)}deg) rotateY(${current.ry.toFixed(2)}deg) rotateZ(${current.rz.toFixed(2)}deg)`;
+
+            if (lanyardStrap) {
+                const spanY = Math.max(120, STRAP_LEN + current.ty);
+                const angleDeg = -Math.atan2(current.tx, spanY) * (180 / Math.PI);
+                const scaleY = clamp(Math.hypot(current.tx, spanY) / STRAP_LEN, 0.85, 1.35);
+                lanyardStrap.style.transform =
+                    `translateX(-50%) rotate(${angleDeg.toFixed(2)}deg) scaleY(${scaleY.toFixed(4)})`;
+            }
+        };
+
+        const tickPhysics = () => {
+            const stiffness = isDragging ? 0.28 : 0.11;
+            const damping = isDragging ? 0.72 : 0.82;
+            let moving = false;
+
+            axes.forEach((axis) => {
+                velocity[axis] = (velocity[axis] + (target[axis] - current[axis]) * stiffness) * damping;
+                current[axis] += velocity[axis];
+                if (Math.abs(velocity[axis]) > 0.015 || Math.abs(target[axis] - current[axis]) > 0.05) {
+                    moving = true;
+                }
+            });
+
+            applyCardTransform();
+
+            if (isDragging || isHovering || moving) {
+                rafId = requestAnimationFrame(tickPhysics);
+            } else {
+                axes.forEach((axis) => {
+                    current[axis] = 0;
+                    velocity[axis] = 0;
+                });
+                idCard.style.transform = '';
+                if (lanyardStrap) lanyardStrap.style.transform = '';
+                rafId = null;
+            }
+        };
+
+        const startPhysics = () => {
+            if (!prefersReducedMotion && !rafId) {
+                rafId = requestAnimationFrame(tickPhysics);
+            }
+        };
+
+        const resetTarget = () => {
+            axes.forEach((axis) => { target[axis] = 0; });
+            startPhysics();
+        };
+
+        const updateHoverTarget = (clientX, clientY) => {
+            const rect = cardAnchor.getBoundingClientRect();
+            const cardRect = idCard.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + idCard.offsetTop + cardRect.height / 2;
+            const nx = clamp((clientX - cx) / (cardRect.width / 2), -1, 1);
+            const ny = clamp((clientY - cy) / (cardRect.height / 2), -1, 1);
+
+            target.tx = nx * 16;
+            target.ty = ny * 8;
+            target.rx = -ny * 10;
+            target.ry = nx * 15;
+            target.rz = -nx * 4;
+            startPhysics();
+        };
+
+        idCard.addEventListener('dragstart', (e) => e.preventDefault());
+
+        idCard.addEventListener('pointerenter', (e) => {
+            if (e.pointerType !== 'touch' && !isDragging) {
+                isHovering = true;
+                updateHoverTarget(e.clientX, e.clientY);
+            }
         });
-        idCard.addEventListener('pointercancel', () => dimLed(0));
+
+        idCard.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'touch' && !isDragging) {
+                isHovering = true;
+                updateHoverTarget(e.clientX, e.clientY);
+            }
+        });
+
+        idCard.addEventListener('pointerdown', (e) => {
+            lightLed();
+            if (prefersReducedMotion || e.pointerType === 'touch') return;
+            isDragging = true;
+            idCard.classList.add('is-dragging');
+            dragStartX = e.clientX;
+            dragStartY = e.clientY;
+            dragOriginTx = current.tx;
+            dragOriginTy = current.ty;
+            startPhysics();
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            const dx = e.clientX - dragStartX;
+            const dy = e.clientY - dragStartY;
+            target.tx = clamp(dragOriginTx + dx, -110, 110);
+            target.ty = clamp(dragOriginTy + dy, -35, 70);
+            target.rz = clamp(-target.tx * 0.14 - velocity.tx * 0.25, -18, 18);
+            target.ry = clamp(target.tx * 0.14, -18, 18);
+            target.rx = clamp(-target.ty * 0.16, -12, 12);
+        });
+
+        const endDrag = (e) => {
+            if (!isDragging && !idCard.classList.contains('is-touched')) return;
+            if (isDragging) {
+                isDragging = false;
+                idCard.classList.remove('is-dragging');
+                if (e && e.clientX !== undefined && isHovering) {
+                    updateHoverTarget(e.clientX, e.clientY);
+                } else {
+                    resetTarget();
+                }
+            }
+            if (e) {
+                dimLed(e.pointerType === 'touch' ? 900 : 150);
+            }
+        };
+
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+
         idCard.addEventListener('pointerleave', (e) => {
-            if (e.pointerType !== 'touch') dimLed(0);
+            if (e.pointerType !== 'touch') {
+                isHovering = false;
+                dimLed(0);
+                if (!isDragging) resetTarget();
+            }
         });
     }
 });
